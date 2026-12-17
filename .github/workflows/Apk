@@ -1,0 +1,73 @@
+
+package bd.remittanceloan.demo
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+class MainActivity : Activity() {
+
+    private lateinit var layout: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER
+        layout.setPadding(24, 30, 24, 30)
+        layout.setBackgroundColor(Color.rgb(243, 247, 245))
+
+        setContentView(layout)
+        homeScreen()
+    }
+
+    private fun addButton(title: String, action: () -> Unit) {
+        val button = Button(this)
+        button.text = title
+        button.setOnClickListener { action() }
+        layout.addView(button)
+    }
+
+    private fun homeScreen() {
+        layout.removeAllViews()
+
+        val title = TextView(this)
+        title.text = "Remittance Loan BD"
+        title.textSize = 27f
+        title.setTextColor(Color.rgb(0, 100, 75))
+        layout.addView(title)
+
+        addButton("অ্যাকাউন্ট তৈরি") {
+            showMessage("রেজিস্ট্রেশন")
+        }
+
+        addButton("লোন আবেদন") {
+            showMessage("লোন আবেদন")
+        }
+
+        addButton("আমার আবেদন") {
+            showMessage("আবেদনের অবস্থা")
+        }
+
+        addButton("Help Center") {
+            showMessage("কাস্টমার সাপোর্ট")
+        }
+    }
+
+    private fun showMessage(title: String) {
+        layout.removeAllViews()
+
+        val heading = TextView(this)
+        heading.text = title
+        heading.textSize = 24f
+        layout.addView(heading)
+
+        val back = Button(this)
+        back.text = "হোমে ফিরে যান"
+        back.setOnClickListener { homeScreen() }
+        layout.addView(back)
+    }
+}
